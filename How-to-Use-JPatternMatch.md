@@ -90,7 +90,7 @@
 ## `exhaustive()`
 
 ```java
-  // Define default action
+  // Define exhaustive match
   JPatternMatch.of(instance)
                .match()
                .exhaustive(); // PatternMatchException!
