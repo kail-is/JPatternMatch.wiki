@@ -45,6 +45,7 @@
 ```
 
 * 생성된 JPatternMatch 인스턴스에서 matching 시작을 선언합니다. 
+* 부가 기능을 제공하는 것이 아닌, 메타 데이터 형태의 메서드입니다. 
 
 ## `.returnObject(Class)`
 
@@ -67,7 +68,7 @@
 ```
 
 * 주입 객체와 비교 대상 객체를 비교합니다.
-* 비교 대상 객체의 기준은 메모리 주소가 아닌 `객체의 상태 값`입니다. 
+* 비교 대상 객체의 기준은 메모리 주소가 아닌 `@Override ... equals` 기준입니다. 
 * returnObject의 경우 return을 통해 반환 값을 지정해야 합니다.
 
 
@@ -86,14 +87,17 @@
 * `Runnable`의 경우 함수 수행 후 객체가 만료됩니다.
 * `Function`의 경우 함수 수행 후 객체를 반환받습니다. 
 * 함수 수행 시 `객체를 변경하는 것은 가능`하나, `기본 타입(Primitive Type)` 변경은 불가능합니다. 
+> 익명 함수의 접근 scope가 그 이유입니다. 
 
 ## `exhaustive()`
 
 ```java
+
   // Define exhaustive match
   JPatternMatch.of(instance)
                .match()
                .exhaustive(); // PatternMatchException!
+
 ```
 
 
